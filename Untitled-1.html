@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sex Secrets - Lingeries & SexShop</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #fff0f7;
+    color: #333;
+  }
+
+  /* --- BOTÃO HAMBÚRGUER --- */
+  .btn-menu {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 200;
+    background-color: #b30059;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  /* --- MENU LATERAL DESLIZANTE --- */
+  .menu-lateral {
+    position: fixed;
+    top: 0;
+    left: -220px;
+    width: 200px;
+    height: 100%;
+    background-color: #ffccde;
+    padding: 20px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+    transition: left 0.3s;
+    z-index: 150;
+  }
+
+  .menu-lateral h3 {
+    color: #b30059;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+
+  .menu-lateral ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .menu-lateral ul li {
+    margin: 10px 0;
+  }
+
+  .menu-lateral ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    display: block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+  }
+
+  .menu-lateral ul li a:hover {
+    background-color: #b30059;
+    color: white;
+  }
+
+  .btn-fechar {
+    background: none;
+    border: none;
+    font-size: 20px;
+    float: right;
+    cursor: pointer;
+    margin-bottom: 20px;
+  }
+
+  /* --- CONTEÚDO PRINCIPAL --- */
+  .conteudo {
+    transition: margin-left 0.3s;
+    padding: 0;
+  }
+
+  header {
+    background-color: #b30059;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 1.8em;
+    letter-spacing: 2px;
+    color: #fff0f7;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+  }
+
+  nav a:hover {
+    color: #ffd1dc;
+  }
+
+  /* --- BARRA DE BUSCA --- */
+  .busca {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .busca input[type="text"] {
+    border: none;
+    padding: 8px 12px;
+    font-size: 1em;
+    outline: none;
+    width: 150px;
+  }
+
+  .busca button {
+    background-color: #ff4d94;
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+  }
+
+  .busca button:hover {
+    background-color: #b30059;
+  }
+
+  .banner {
+    background: linear-gradient(to right, #b30059, #ff4d94);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    font-size: 1.8em;
+    font-weight: bold;
+  }
+
+  .produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 25px;
+    padding: 40px;
+  }
+
+  .produto {
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    padding: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .produto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+
+  .produto img {
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  .produto h2 {
+    font-size: 1.2em;
+    margin: 10px 0;
+    color: #b30059;
+  }
+
+  .preco {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #333;
+  }
+
+  .acoes {
+    margin-top: 10px;
+  }
+
+  .acoes label {
+    font-size: 0.9em;
+    font-weight: bold;
+  }
+
+  .acoes input[type="number"] {
+    width: 60px;
+    text-align: center;
+    margin: 0 10px;
+    border: 2px solid #b30059;
+    border-radius: 8px;
+    padding: 6px;
+    font-size: 1em;
+    color: #333;
+    outline: none;
+    transition: 0.3s;
+  }
+
+  .acoes input[type="number"]:focus {
+    border-color: #ff4d94;
+  }
+
+  button.carrinho {
+    background-color: #b30059;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  button.carrinho:hover {
+    background-color: #ff4d94;
+  }
+
+  .contatos {
+    text-align: center;
+    background-color: #ffe6f0;
+    padding: 40px 20px;
+    border-radius: 15px;
+    margin: 40px;
+  }
+
+  .contatos h2 {
+    color: #b30059;
+    font-size: 1.8em;
+    margin-bottom: 15px;
+  }
+
+  .contatos p {
+    color: #333;
+    margin-bottom: 25px;
+  }
+
+  .contatos .redes a {
+    display: inline-block;
+    margin: 0 15px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    color: white;
+  }
+
+  .contatos .whatsapp {
+    background-color: #25D366;
+  }
+
+  .contatos .whatsapp:hover {
+    background-color: #1ebe5b;
+  }
+
+  .contatos .instagram {
+    background-color: #E1306C;
+  }
+
+  .contatos .instagram:hover {
+    background-color: #c1275a;
+  }
+
+  footer {
+    background-color: #b30059;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+  }
+
+  .whatsapp-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25D366;
+    color: white;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+    text-decoration: none;
+  }
+
+  .whatsapp-btn:hover {
+    transform: scale(1.1);
+  }
+
+  @media (max-width: 768px) {
+    .btn-menu {
+      top: 10px;
+      left: 10px;
+    }
+    .menu-lateral {
+      width: 200px;
+    }
+    .busca input[type="text"] {
+      width: 100px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- BOTÃO MENU -->
+<button class="btn-menu" onclick="abrirMenu()">☰ Categorias</button>
+
+<!-- MENU LATERAL -->
+<aside class="menu-lateral" id="menuLateral">
+  <button class="btn-fechar" onclick="fecharMenu()">✖</button>
+  <h3>Categorias</h3>
+  <ul>
+    <li><a href="#lingerie" onclick="fecharMenu()">Lingerie</a></li>
+    <li><a href="#sexshop" onclick="fecharMenu()">SexShop</a></li>
+    <li><a href="#pijamas" onclick="fecharMenu()">Pijamas</a></li>
+  </ul>
+</aside>
+
+<!-- CONTEÚDO PRINCIPAL -->
+<div class="conteudo">
+  <header>
+    <h1>Sex Secrets</h1>
+    <nav>
+      <a href="#">Início</a>
+      <a href="#lingerie">Produtos</a>
+      <a href="#contato">Contato</a>
+      <div class="busca">
+        <input type="text" placeholder="Buscar produtos...">
+        <button>🔍</button>
+      </div>
+    </nav>
+  </header>
+
+  <section class="banner">
+    <h2>Desperte sua sensualidade com estilo 💋</h2>
+  </section>
+
+  <!-- PRODUTOS POR CATEGORIA -->
+  <section class="produtos" id="lingerie">
+    <h2>Lingerie</h2>
+    <div class="produto">
+      <img src="lingerie1.jpg" alt="Lingerie Vermelha Sexy">
+      <h2>Lingerie Vermelha Sexy</h2>
+      <p class="preco">R$ 79,90</p>
+      <div class="acoes">
+        <label>Quantidade:</label>
+        <input type="number" value="1" min="1">
+        <button class="carrinho">🛒 Adicionar ao carrinho</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="produtos" id="sexshop">
+    <h2>SexShop</h2>
+    <div class="produto">
+      <img src="produto1.jpg" alt="Vibrador Silicone">
+      <h2>Vibrador Silicone</h2>
+      <p class="preco">R$ 149,90</p>
+      <div class="acoes">
+        <label>Quantidade:</label>
+        <input type="number" value="1" min="1">
+        <button class="carrinho">🛒 Adicionar ao carrinho</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="produtos" id="pijamas">
+    <h2>Pijamas</h2>
+    <div class="produto">
+      <img src="pijama1.jpg" alt="Pijama Cetim">
+      <h2>Pijama Cetim</h2>
+      <p class="preco">R$ 99,90</p>
+      <div class="acoes">
+        <label>Quantidade:</label>
+        <input type="number" value="1" min="1">
+        <button class="carrinho">🛒 Adicionar ao carrinho</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="contatos" id="contato">
+    <h2>Fale conosco</h2>
+    <p>Estamos à disposição para tirar suas dúvidas e receber seus pedidos!</p>
+    <div class="redes">
+      <a href="https://wa.me/5581989227094" target="_blank" class="whatsapp">💬 WhatsApp</a>
+      <a href="https://www.instagram.com/sexsecrets.shop" target="_blank" class="instagram">📸 Instagram</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Sex Secrets - Todos os direitos reservados.</p>
+  </footer>
+</div>
+
+<!-- BOTÃO WHATSAPP -->
+<a class="whatsapp-btn" href="https://wa.me/5581989227094" target="_blank" title="Fale conosco no WhatsApp">💬</a>
+
+<script>
+  function abrirMenu() {
+    document.getElementById("menuLateral").style.left = "0";
+  }
+
+  function fecharMenu() {
+    document.getElementById("menuLateral").style.left = "-220px";
+  }
+</script>
+
+</body>
+</html>
